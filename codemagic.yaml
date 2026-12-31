@@ -1,0 +1,16 @@
+workflows:
+  metro:
+    name: metro-test
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - |
+        set -e
+        unzip -o metro-test.zip
+        curl -sSLO https://services.gradle.org/distributions/gradle-8.7-bin.zip
+        unzip -qo gradle-8.7-bin.zip
+        echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+        ./gradle-8.7/bin/gradle assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
